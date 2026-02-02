@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Avena 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#f7c6e6,#ffd6e8);
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.box{
+    background:white;
+    padding:65px;
+    border-radius:36px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.18);
+    max-width:580px;
+    width:95%;
+}
+h1{
+    color:#c9184a;
+    font-size:3em;
+}
+p{
+    font-size:1.6em;
+    line-height:1.85;
+    color:#555;
+}
+button{
+    margin:20px;
+    padding:18px 44px;
+    border:none;
+    border-radius:45px;
+    font-size:1.4em;
+    cursor:pointer;
+}
+.yes{background:#ff4d6d;color:white;}
+.no{background:#f1f1f1;}
+.heart{
+    position:absolute;
+    bottom:-60px;
+    font-size:44px;
+    animation:float 5s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+    <h1>Avena 💗</h1>
+    <p>Will you be my Valentine’s, beboo?? 🥹💗</p>
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onclick="noClicked()">NO 😢</button>
+</div>
+
+<!-- Calm guitar music -->
+<audio id="guitarMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c6c8a4d9f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const content = document.getElementById("content");
+const music = document.getElementById("guitarMusic");
+
+function noClicked(){
+    content.innerHTML = `
+      <h1>Oops 😭💔</h1>
+      <p>Will you be my Valentine’s, beboo?? 💕</p>
+      <button class="yes" onclick="yesClicked()">YES 💖</button>
+      <button class="no" onclick="noClicked()">NO 😢</button>
+    `;
+}
+
+function yesClicked(){
+    content.innerHTML = `
+      <h1>Hehehe 💗</h1>
+      <p>Lock kiya jaye? 😏🔒</p>
+      <button class="yes" onclick="finalYes()">Hanji 💖</button>
+      <button class="yes" onclick="finalYes()">Hannnnjiiii 💕</button>
+    `;
+}
+
+function finalYes(){
+    // 🔑 PLAY MUSIC FIRST (keeps user gesture)
+    music.play().catch(()=>{});
+
+    startHearts();
+
+    content.innerHTML = `
+      <h1>Happy Valentine’s Day Baby 💗</h1>
+      <p>
+        You are the best thing that ever happened to me.<br>
+        You make me smile every single day, effortlessly.<br><br>
+
+        My partner, my friend, my comfort, my everything — all in one.<br>
+        With you, life feels warmer, lighter, and happier.<br><br>
+
+        Thank you for being you, for loving me,
+        and for making my world so beautiful.<br><br>
+
+        I love you more than words could ever say 💗😘<br><br>
+        <strong>– Apka novro Joylan..</strong>
+      </p>
+
+      <button class="yes" onclick="music.play()">
+        🔊 Play music
+      </button>
+    `;
+}
+
+function startHearts(){
+    setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML=Math.random()>0.5?"💗":"❤️";
+        h.style.left=Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),7000);
+    },150);
+}
+</script>
+
+</body>
+</html>
